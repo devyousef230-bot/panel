@@ -195,7 +195,7 @@ async function sub(id, url, env, req) {
 // ---------- admin API ----------
 async function api(req, env, url, sec) {
   const rawPath = url.pathname.slice(sec.length), M = req.method;
-  const p = rawPath === '/api/servers' || rawPath === '/api/regions' ? '/api/ext' : rawPath;
+  const p = rawPath === '/api/servers' || rawPath === '/api/regions' ? '/api/ext' : rawPath.startsWith('/api/servers/') ? '/api/ext/' + rawPath.slice('/api/servers/'.length) : rawPath;
   const body = () => req.json().catch(() => ({}));
   if (p === '/api/login' && M === 'POST') {
     const nowMs = Date.now();
@@ -232,7 +232,7 @@ async function api(req, env, url, sec) {
   if (m) {
     const id = m[1].toLowerCase(), key = 'u:' + id;
     cache.delete(key);
-    if (M === 'DELETE') { await env.DB.delete(key); return json({ ok: true }); }
+    if (M === 'DELETE') { await env.DB.delete(key); await env.DB.delete('s:' + id); return json({ ok: true }); }
     if (M === 'PATCH') {
       const u = await env.DB.get(key, 'json');
       if (!u) return json({ error: 'not found' }, 404);
