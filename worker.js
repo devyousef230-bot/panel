@@ -1065,7 +1065,7 @@ p{margin:6px 0 0;color:#a1969a;font-size:13px;animation:fadeUp 1s var(--out) 1.3
 
 const FRONTEND = (sec) => {
   const base = JSON.stringify(sec);
-  return \`<!doctype html>
+  return `<!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M&F Panel</title><style>
 *{box-sizing:border-box}body{margin:0;background:#101116;color:#eee;font:14px Tahoma,Arial;padding:20px}
@@ -1121,7 +1121,7 @@ $('loadIps').onclick=async()=>{try{const ips=await api('/api/cleanip');$('ips').
 $('refresh').onclick=()=>load().catch(x=>alert(x.message));
 $('logout').onclick=async()=>{try{await api('/api/logout',{method:'POST'});$('app').hidden=true;$('login').hidden=false}catch(x){alert(x.message)}};
 (async()=>{try{await load();$('login').hidden=true;$('app').hidden=false}catch{}})();
-</script></body></html>\`.replace('__SEC_JSON__',base);
+</script></body></html>`.replace('__SEC_JSON__',base);
 };
 const LOGIN = (sec) => FRONTEND(sec);
 const PAGE = (sec) => FRONTEND(sec);
